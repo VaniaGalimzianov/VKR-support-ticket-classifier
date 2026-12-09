@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1940" viewBox="0 0 2100 1940">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#52606D"/></marker>
+  <marker id="arrowDash" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#52606D"/></marker>
+  <style>
+    text{font-family:"DejaVu Sans",Arial,sans-serif;fill:#172B4D}
+    .title{font-size:27px;font-weight:700}.part{font-size:16px;font-weight:700}.msg{font-size:14px}.small{font-size:12px}.cond{font-size:15px;font-weight:700}
+    .lifeline{stroke:#97A6B2;stroke-width:1.6;stroke-dasharray:8 7}.line{stroke:#52606D;stroke-width:2;fill:none;marker-end:url(#arrow)}.ret{stroke:#52606D;stroke-width:1.8;stroke-dasharray:7 5;fill:none;marker-end:url(#arrowDash)}
+    .box{fill:#F6F8FA;stroke:#52606D;stroke-width:1.5}.frame{fill:#F8FAFC;stroke:#7B8794;stroke-width:1.5}.branch{fill:#EAF2FF;stroke:#52606D;stroke-width:1.3}.branchManual{fill:#FFF4D6;stroke:#52606D;stroke-width:1.3}.branchGood{fill:#E8F5E9;stroke:#52606D;stroke-width:1.3}
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="1050" y="42" text-anchor="middle" class="title">Рисунок 6 — UML Sequence. Проверка допуска модели и выбор маршрута заявки</text>
+<!-- Participants -->
+<rect x="25" y="72" width="190" height="64" rx="8" class="box"/>
+<text x="120" y="111" text-anchor="middle" class="part">Пользователь</text>
+<line x1="120" y1="136" x2="120" y2="1870" class="lifeline"/>
+<rect x="265" y="72" width="190" height="64" rx="8" class="box"/>
+<text x="360" y="111" text-anchor="middle" class="part">Web / API</text>
+<line x1="360" y1="136" x2="360" y2="1870" class="lifeline"/>
+<rect x="505" y="72" width="190" height="64" rx="8" class="box"/>
+<text x="600" y="111" text-anchor="middle" class="part">Контроль
+доступа</text>
+<line x1="600" y1="136" x2="600" y2="1870" class="lifeline"/>
+<rect x="745" y="72" width="190" height="64" rx="8" class="box"/>
+<text x="840" y="111" text-anchor="middle" class="part">Предобработка</text>
+<line x1="840" y1="136" x2="840" y2="1870" class="lifeline"/>
+<rect x="985" y="72" width="190" height="64" rx="8" class="box"/>
+<text x="1080" y="111" text-anchor="middle" class="part">Классификатор</text>
+<line x1="1080" y1="136" x2="1080" y2="1870" class="lifeline"/>
+<rect x="1225" y="72" width="190" height="64" rx="8" class="box"/>
+<text x="1320" y="111" text-anchor="middle" class="part">База данных</text>
+<line x1="1320" y1="136" x2="1320" y2="1870" class="lifeline"/>
+<rect x="1465" y="72" width="190" height="64" rx="8" class="box"/>
+<text x="1560" y="111" text-anchor="middle" class="part">Маршрутизация</text>
+<line x1="1560" y1="136" x2="1560" y2="1870" class="lifeline"/>
+<rect x="1765" y="72" width="190" height="64" rx="8" class="box"/>
+<text x="1860" y="111" text-anchor="middle" class="part">Специалист</text>
+<line x1="1860" y1="136" x2="1860" y2="1870" class="lifeline"/>
+<path d="M 120 190 L 360 190" class="line"/>
+<text x="240.0" y="180" text-anchor="middle" class="msg">1. POST /tickets: текст обращения</text>
+<path d="M 360 260 L 600 260" class="line"/>
+<text x="480.0" y="250" text-anchor="middle" class="msg">2. Проверить токен и роль</text>
+<path d="M 600 310 L 360 310" class="ret"/>
+<text x="480.0" y="300" text-anchor="middle" class="msg">Доступ разрешён</text>
+<path d="M 360 380 L 840 380" class="line"/>
+<text x="600.0" y="370" text-anchor="middle" class="msg">3. Проверить обязательные поля и формат</text>
+<path d="M 360 450 L 1320 450" class="line"/>
+<text x="840.0" y="440" text-anchor="middle" class="msg">4. Создать TICKET со статусом CLASSIFYING</text>
+<path d="M 360 520 L 840 520" class="line"/>
+<text x="600.0" y="510" text-anchor="middle" class="msg">5. Нормализовать текст; замаскировать ПДн</text>
+<path d="M 840 590 L 1080 590" class="line"/>
+<text x="960.0" y="580" text-anchor="middle" class="msg">6. Передать очищенный текст модели</text>
+<path d="M 1080 660 L 360 660" class="ret"/>
+<text x="720" y="650" text-anchor="middle" class="msg">7. Вернуть категорию, confidence, top-k, model_version / ошибку</text>
+<path d="M 360 730 L 1320 730" class="line"/>
+<text x="840.0" y="720" text-anchor="middle" class="msg">8. Сохранить результат классификации и версию модели</text>
+<path d="M 360 800 L 1560 800" class="line"/>
+<text x="960.0" y="790" text-anchor="middle" class="msg">9. Запустить проверку маршрутизации</text>
+<path d="M 1560 870 L 1320 870" class="line"/>
+<text x="1440" y="860" text-anchor="middle" class="msg">10. Прочитать MODEL_VERSION: macro_f1 и auto_routing_allowed</text>
+<path d="M 1320 930 L 1560 930" class="ret"/>
+<text x="1440" y="920" text-anchor="middle" class="msg">Допуск и метрики активной версии</text>
+<path d="M 1560 990 L 1320 990" class="line"/>
+<text x="1440" y="980" text-anchor="middle" class="msg">11. Проверить confidence и активное правило</text>
+<rect x="245" y="1040" width="1640" height="665" rx="10" class="frame"/>
+<text x="270" y="1074" class="part">alt — выбор маршрута с обязательной проверкой допуска модели</text>
+<rect x="275" y="1095" width="1580" height="170" rx="8" class="branchGood"/>
+<text x="300" y="1128" class="cond">[auto_routing_allowed = true И macro-F1 ≥ 0,70</text>
+<text x="300" y="1152" class="cond">И confidence ≥ τ И активное правило маршрутизации]</text>
+<path d="M 1560 1208 L 1320 1208" class="line"/>
+<text x="1440" y="1198" text-anchor="middle" class="msg">12a. Получить очередь и сохранить назначение AUTO</text>
+<text x="320" y="1238" class="small">Только при выполнении всех условий заявка направляется автоматически.</text>
+<rect x="275" y="1280" width="1580" height="180" rx="8" class="branchManual"/>
+<text x="300" y="1313" class="cond">[auto_routing_allowed = false ИЛИ macro-F1 &lt; 0,70]</text>
+<path d="M 1560 1370 L 1320 1370" class="line"/>
+<text x="1440" y="1360" text-anchor="middle" class="msg">12b. Установить NEEDS_REVIEW</text>
+<path d="M 1560 1415 L 1860 1415" class="line"/>
+<text x="1710.0" y="1405" text-anchor="middle" class="msg">12c. Передать заявку специалисту на ручную проверку</text>
+<text x="300" y="1444" class="small">Эта ветвь применяется ко всем заявкам независимо от confidence и наличия правила.</text>
+<rect x="275" y="1475" width="1580" height="190" rx="8" class="branch"/>
+<text x="300" y="1508" class="cond">[Модель допущена, но confidence &lt; τ ИЛИ отсутствует активное правило</text>
+<text x="300" y="1532" class="cond">ИЛИ произошла ошибка классификатора]</text>
+<path d="M 1560 1580 L 1320 1580" class="line"/>
+<text x="1440" y="1570" text-anchor="middle" class="msg">12d. Установить NEEDS_REVIEW</text>
+<path d="M 1560 1625 L 1860 1625" class="line"/>
+<text x="1710.0" y="1615" text-anchor="middle" class="msg">12e. Передать заявку специалисту на ручную проверку</text>
+<path d="M 1860 1750 L 1320 1750" class="line"/>
+<text x="1590" y="1740" text-anchor="middle" class="msg">13. Сохранить итоговую категорию, назначение и автора решения</text>
+<path d="M 360 1815 L 1320 1815" class="line"/>
+<text x="840.0" y="1805" text-anchor="middle" class="msg">14. Записать событие аудита и итоговое состояние</text>
+<path d="M 360 1880 L 120 1880" class="ret"/>
+<text x="240.0" y="1870" text-anchor="middle" class="msg">15. Ответ: ID, статус и результат</text>
+<text x="1050" y="1920" text-anchor="middle" class="small">Допуск определяется заранее для версии модели при оценке на независимой тестовой выборке; для каждой заявки он только проверяется.</text>
+</svg>
